@@ -733,6 +733,83 @@ nav.jumps a:after{content:none}nav.jumps a[aria-current]{border-bottom-color:#00
  }
 }
 @media print{#termsDialog,#definiciones{display:none!important}}
+
+/* Selección geográfica y consulta de documentos. */
+@media screen{
+ .mapSplit{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:24px;align-items:start}
+ .mapContent{min-width:0}
+ #region .placePanel{border:1px solid #cddfe8;border-radius:10px;background:#f2f8fb;padding:14px 16px;gap:6px}
+ .mapTop,.mapFeedback{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:var(--navy);font-size:14px}
+ .mapTop .modebar{margin:0}
+ #region .mapTop h3{margin:0;color:var(--navy);font-size:18px;line-height:1.25}
+ .mapTop a{font-size:13px}
+ #region .mapTop .reset,#region .mapFeedback .reset{padding:6px 8px;min-height:32px;white-space:nowrap}
+ .placePanel .mapCanvas svg{max-height:405px}
+ .placePanel .mapfloat{top:64px;right:12px;max-width:85%;font-size:13px;border-radius:5px}
+ .mapFeedback{justify-content:center;min-height:34px}
+ #region .placePanel .keys{font-size:13px;line-height:1.3;gap:7px 14px;padding:6px 0}
+ .placePanel .keys span{display:flex;align-items:center}
+ .placePanel .keys .dot{border:1px solid #0c405227}
+ #region .placePanel .note{margin:3px 0 0;border-top:1px solid #d2e2eb;padding-top:9px;font-size:13px}
+ #region .placePanel g[aria-disabled=true]{cursor:default}
+ #region .placePanel g[aria-disabled=true] :is(path,circle){fill:inherit;stroke:white;stroke-width:.7}
+ #region .placePanel g:not([aria-disabled=true]):is([aria-pressed=true],:hover,:focus-visible) :is(path,circle){fill:inherit;stroke:#002e4f;stroke-width:1.9}
+ #region .placePanel g[aria-pressed=true] :is(path,circle){stroke-width:2.4}
+ .mapContent .filterhead{gap:12px;padding:14px}
+ .mapContent .filterhead label,.mapContent .filterhead label:first-child{flex:1 1 46%}
+ #library .filterhead{justify-content:flex-end}
+ #region .mapContent .filterhead button{min-height:28px;padding:4px 6px}
+ #library .docRow{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 4px;font-size:15px}
+ #library .docRow>div:first-child{grid-column:1/-1}
+ #library .docRow>div:first-child small{display:inline;padding-left:10px}
+ #library .docRow .sourceLine{min-width:0;overflow-wrap:anywhere}
+ #library .docRow small{font-size:13px}
+ #docTypes{margin:13px 0 8px}
+ #docTypes button{padding:8px 10px}
+ #library .libInfo{margin:5px 0}
+ #comparison .countryPool{margin:10px 0;max-height:235px;overflow:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:3px;scrollbar-width:thin}
+ #comparison .countryPool button{font-size:14px;line-height:1.25;padding:9px 10px;overflow-wrap:anywhere}
+ #comparison .countryPool button[aria-pressed=true]{background:#005785;color:white}
+ #comparison .matrixCheck{flex:1 1 62%}
+ #compareStatus{font-size:14px}
+ #compareMap .mapTop{padding:4px 0 11px;border-bottom:1px solid #d2e2eb}
+ #comparison .cmpTabs{border-top:1px solid #d2e2eb;padding-top:18px}
+ #indicatorMap .mapTop{padding:8px 14px;justify-content:space-between}
+ #indicatorMap .maparea{justify-content:flex-start}
+ #indicatorMap .maparea svg{max-height:385px}
+ #indicatorMap .mapSelectors{border-top:1px solid #d2e2eb;border-bottom:0}
+ #indicatorMap .mapfloat{top:62px}
+ #indicatorMap .openCatalog{margin-left:auto}
+ @media(min-width:861px) and (min-height:700px){
+  #agendaMap{position:sticky;top:12px}
+  #agendaMap .mapCanvas svg{max-height:min(410px,49vh)}
+ }
+ @media(max-width:1080px){
+  .mapSplit{gap:15px;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+  #comparison .countryPool{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mapContent .filterhead label,.mapContent .filterhead label:first-child{flex-basis:100%}
+ }
+ @media(max-width:860px){
+  .mapSplit{grid-template-columns:minmax(0,1fr)}
+  .placePanel .mapCanvas svg{max-height:340px}
+  #region .placePanel{padding:12px}
+  #region .placePanel .keys{font-size:12px}
+  #region .mapTop h3{font-size:16px}
+  #region .mapTop button{padding:8px}
+  #indicatorMap .mapTop{padding:4px 8px}
+  #indicatorMap .maparea svg{max-height:320px}
+  #indicatorMap .openCatalog{margin-left:0}
+ }
+ @media(max-width:530px){
+  #library .docRow{grid-template-columns:minmax(0,1fr)}
+  #library .docRow .textAction{justify-self:start}
+  #region .placePanel .modebar{gap:4px}
+  #region .placePanel .mapTop a{font-size:12px}
+  #region .placePanel .mapTop button{font-size:13px;padding:7px 8px}
+  .placePanel .mapTop{gap:5px}
+  .mapTop .modebar{flex-wrap:nowrap}
+ }
+}
 </style></head>
 <body id="region">
 <a href="#contenido" class="skip"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
@@ -813,8 +890,8 @@ nav.jumps a:after{content:none}nav.jumps a[aria-current]{border-bottom-color:#00
 </div>
 <section id="mapa" aria-labelledby="researchLibraryTitle" hidden tabindex="-1">
 <div class="story"><h2 id="researchLibraryTitle"><span lang="es">Agendas de prioridades y políticas de investigación</span><span lang="en">Research priority agendas and research policies</span></h2>
-<p lang="es">Consulte documentos de las Américas por país, territorio, tema o tipo. Abra la fuente original para verificar el alcance y la vigencia de cada documento.</p>
-<p lang="en">Browse documents from the Americas by country, territory, topic or type. Open the original source to check the scope and dates of each document.</p>
+<p lang="es">Seleccione un país o territorio en el mapa para consultar sus documentos. También puede buscar por tema, institución o año.</p>
+<p lang="en">Select a country or territory on the map to see its documents. You can also search by topic, institution or year.</p>
 </div>
 <div id="mapNote"></div>
 
@@ -823,8 +900,8 @@ nav.jumps a:after{content:none}nav.jumps a[aria-current]{border-bottom-color:#00
 <section id="produccion" hidden tabindex="-1">
 <div class="story">
 <h2 lang="es">Comparar países</h2><h2 lang="en">Compare countries</h2>
-<p lang="es">Elija hasta tres países para contrastar agendas, políticas y productos de evidencia. Puede buscar un tema en las prioridades y consultar la fuente de cada resultado.</p>
-<p lang="en">Select up to three countries to compare research agendas, policies and evidence products. Search for a topic in the priorities and check the sources behind each result.</p>
+<p lang="es">Elija hasta tres países en el mapa o en la lista para comparar sus agendas, políticas y productos de evidencia.</p>
+<p lang="en">Choose up to three countries on the map or from the list to compare their agendas, policies and evidence products.</p>
 </div>
 <div id="comparison" class="workspace"></div>
 </section>
@@ -832,8 +909,8 @@ nav.jumps a:after{content:none}nav.jumps a[aria-current]{border-bottom-color:#00
 <div class="story"><h2><span lang="es">Indicadores por país y tema</span><span lang="en">Indicators by country and topic</span></h2>
 <p lang="es">Seleccione indicadores en los tres grupos. Las casillas marcadas se incluyen en el reporte personalizado. El mapa compara las series disponibles para los 35 países.</p>
 <p lang="en">Choose indicators across all three groups. Checked items appear in the custom report. The map compares available series for the 35 countries.</p></div>
-<div id="catalog" class="box choices"></div>
 <div id="indicatorMap" class="board"></div>
+<div id="catalog" class="box choices" tabindex="-1"></div>
 <div id="evidenceBox"></div>
 <div class="story"><h2><span lang="es">Indicadores de investigación y desarrollo</span><span lang="en">Research and development indicators</span></h2>
 <p lang="es">Compare los recursos que los países destinan a investigación y desarrollo (I+D). Estas dos series abarcan todas las disciplinas, incluida la salud.</p><p lang="en">Compare the resources countries devote to research and development (R&amp;D). Both series cover all disciplines, including health.</p></div>
@@ -944,10 +1021,11 @@ const markers={AG:[-61.8,17.1],BB:[-59.55,13.18],GD:[-61.7,12.12],KN:[-62.7,17.3
 function baseMap(){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('role','group');svg.setAttribute('viewBox','54 0 503 466');
- let paths=['GRL','FLK','FRA'].map(k=>`<path fill="#e0e9ec" d="${MAP[k]||''}"/>`).join('');
+ let paths=['GRL','FLK'].map(k=>`<path fill="#e0e9ec" d="${MAP[k]||''}"/>`).join('');
  let points='';
  for(let x of [...entities].sort((a,b)=>(MAP[b.iso]?.length||0)-(MAP[a.iso]?.length||0))){
-  const path=MAP[x.iso],code=x.id;
+  // El trazado FRA del extracto regional contiene únicamente la Guayana Francesa.
+  const path=MAP[x.iso]||(x.id==='GF'?MAP.FRA:null),code=x.id;
   const tag=body=>'<g role="button" tabindex="0" data-code="'+code+'">'+body+'</g>';
   if(path)paths+=tag(`<path d="${path}"/>`);
   if(markers[code]&&!path){let [lon,lat]=markers[code],cx=280+3.9*(lon+82)*Math.cos(lat*Math.PI/180*.86),cy=22+3.08*(83-lat);points+=tag(`<circle cx="${cx}" cy="${cy}" r="1.7" stroke="white" stroke-width=".35"/>`)}
@@ -1024,17 +1102,39 @@ const docLabel=d=>tr(...docKinds[d.kind]);
 const docDate=d=>d.periodo||tr('Sin fecha','Undated');
 const docLine=d=>`<div class="sourceLine">${link(d.url,d.titulo)}<small>${esc(docDate(d))}${d.entidad?' · '+esc(d.entidad):''}</small></div>`;
 const noEntry=()=>tr('Sin registro en esta revisión','No record in this review');
-const lib={kind:'',code:'',q:'',page:0};
+const lib={kind:'',code:'',q:'',page:0,layer:'agenda'};
+function showLibraryMap(choose){
+ const box=$('#agendaMap'),key=lib.layer;
+ const labels={agenda:tr('Agendas','Agendas'),politica:tr('Políticas','Policies')};
+ const entity=lookup[lib.code];
+ box.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===key));
+ box.querySelector('.keys').innerHTML=Object.keys(colors).filter(v=>entities.some(x=>x[key]===v)).map(v=>'<span>'+dot(v)+'</span>').join('');
+ box.querySelector('.mapReadout').textContent=entity?name(entity)+' · '+state(entity[key]):tr('Todos los países y territorios','All countries and territories');
+ box.querySelector('[data-lib="all"]').hidden=!entity;
+ placeMap(box,tr('Mapa de las Américas','Map of the Americas')+' · '+labels[key]+' · 2025',
+  x=>({text:state(x[key]),color:colors[x[key]],picked:lib.code===x.id}),
+  id=>choose(id===lib.code?'':id))
+}
 const bookSize=8;
 function renderLibrary(){
  const host=$('#library');
- host.innerHTML=`<div class="filterhead">
+ host.innerHTML=`<div class="mapSplit">
+ <div id="agendaMap" class="maparea placePanel">
+ <div class="mapTop"><div class="modebar"><button data-layer="agenda">${tr('Agendas','Agendas')}</button><button data-layer="politica">${tr('Políticas','Policies')}</button></div>
+ ${link(official(),tr('OPS · 2025','PAHO · 2025'))}</div>
+ <div class="mapCanvas"></div><span class="mapfloat" hidden></span>
+ <div class="mapFeedback"><strong class="mapReadout" role="status"></strong><button class="reset" data-lib="all" hidden>${tr('Ver todos','Show all')}</button></div>
+ <div class="keys"></div>
+ <p class="note">${tr('Los colores reflejan la clasificación de la OPS en 2025. Consulte la fuente original para verificar la vigencia actual.','Colors show the 2025 PAHO classification. Check the original source to verify current status.')}</p>
+ </div>
+ <div class="mapContent">
+ <div class="filterhead">
  <label>${tr('Buscar documentos','Find documents')}<input type="search" id="docQuery" value="${esc(lib.q)}" placeholder="${tr('Título, tema, institución o año','Title, topic, institution or year')}"></label>
  <label>${tr('País, territorio o entidad regional','Country, territory or regional entity')}<select id="docCountry">${option('',tr('Todas las entidades','All entities'))}${[...entities].sort(byName).map(x=>option(x.id,name(x))).join('')}</select></label>
  <button class="reset" data-lib="clear">${tr('Limpiar filtros','Clear filters')}</button></div>
  <div id="docTypes" class="modebar"></div>
  <div class="libInfo"><span id="docCount" role="status"></span><button class="reset" data-lib="csv">↓ CSV</button></div>
- <div id="docRows"></div><div class="pager"></div>
+ <div id="docRows"></div><div class="pager"></div></div></div>
  <p class="note">${tr('Las fuentes incluyen documentos históricos, noticias y planes de varios sectores. Se conservan los títulos originales. Las referencias documentales se revisaron el 11 de diciembre de 2026.','Sources include historical documents, news and cross-sector plans. Original titles are retained. Documentary references were reviewed on 11 December 2026.')} ${link(official(),tr('Sistemas nacionales de investigación en salud · OPS','National health research systems · PAHO'))}</p>`;
  $('#docCountry').value=lib.code;
  let matches=[];
@@ -1057,14 +1157,21 @@ function renderLibrary(){
   }).join('');
   $('.pager').innerHTML=pages>1?`<button class="reset" data-lib="prev" ${!lib.page?'disabled':''}>← ${tr('Anterior','Previous')}</button><span>${lib.page+1} / ${pages}</span><button class="reset" data-lib="next" ${lib.page+1===pages?'disabled':''}>${tr('Siguiente','Next')} →</button>`:'';
  }
- $('#docCountry').onchange=e=>{lib.code=e.target.value;lib.page=0;results()};
+ function choose(code){
+  lib.code=code;lib.page=0;$('#docCountry').value=code;
+  showLibraryMap(choose);results()
+ }
+ showLibraryMap(choose);
+ $('#docCountry').onchange=e=>choose(e.target.value);
  $('#docQuery').oninput=e=>{lib.q=e.target.value;lib.page=0;results()};
  host.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
   if(d.kind!=null){lib.kind=d.kind;lib.page=0;results();host.querySelector('[data-kind="'+d.kind+'"]').focus({preventScroll:true})}
+  if(d.layer){lib.layer=d.layer;showLibraryMap(choose);return}
+  if(d.lib==='all'){choose('');return}
   if(d.compare){compareCountry(d.compare);return}
-  if(d.lib==='clear'){Object.assign(lib,{kind:'',code:'',q:'',page:0});renderLibrary();$('#docQuery').focus()}
+  if(d.lib==='clear'){Object.assign(lib,{kind:'',code:'',q:'',page:0});$('#docQuery').value='';choose('');$('#docQuery').focus({preventScroll:true})}
   if(d.lib==='next'||d.lib==='prev'){lib.page+=d.lib==='next'?1:-1;results();$('#docCount').scrollIntoView()}
   if(d.lib==='csv')csvDown('PLEIA_'+lang+'.csv',[[tr('País o entidad','Country or entity'),'ISO3',tr('Grupo','Group'),tr('Título','Title'),tr('Período','Period'),'URL'],...matches.map(d=>[name(lookup[d.id]),lookup[d.id].iso,docLabel(d),d.titulo,docDate(d),d.url])])
  };
@@ -1093,15 +1200,40 @@ function compareCountry(code){
 function renderComparator(){
  const el=$('#comparison'), selected=cmp.ids.map(id=>lookup[id]);
  const pool=members.filter(x=>(!cmp.zone||x.zona===cmp.zone)&&(!cmp.matrices||selectedAgenda(x.id)));
- el.innerHTML=`<div class="filterhead">
+ const selectedIds=new Set(cmp.ids),eligible=new Set(pool.map(x=>x.id));
+ const palette={chosen:'#005785',matrix:'#008b85',open:'#95cfde',out:'#d7e1e7'};
+ const labels={chosen:tr('Seleccionado','Selected'),matrix:tr('Con prioridades normalizadas','With normalized priorities'),open:tr('Disponible','Available'),out:tr('Fuera del filtro','Filtered out')};
+ const category=x=>selectedIds.has(x.id)?'chosen':!eligible.has(x.id)?'out':selectedAgenda(x.id)?'matrix':'open';
+ const full=selected.length===3;
+ const status=full?tr('Quite un país para elegir otro.','Remove a country to add another.'):selected.length===1?tr('Agregue otro país para comparar.','Add another country to compare.'):tr('Seleccione un país para agregarlo o quitarlo.','Select a country to add or remove it.');
+ el.innerHTML=`<div class="mapSplit">
+ <div id="compareMap" class="maparea placePanel">
+ <div class="mapTop"><h3>${tr('Países de las Américas','Countries of the Americas')}</h3><strong>${selected.length} / 3</strong></div>
+ <div class="mapCanvas"></div><span class="mapfloat" hidden></span>
+ <div class="keys">${Object.keys(labels).filter(k=>k!=='out'||pool.length!==members.length).map(k=>`<span><i class="dot" style="background:${palette[k]}"></i>${labels[k]}</span>`).join('')}</div>
+ </div>
+ <div class="mapContent">
+ <div class="filterhead">
  <label>${tr('Subregión','Subregion')}<select id="cmpZone">${option('',tr('Todas las subregiones','All subregions'))}${Object.keys(regions).map(z=>option(z,regionName(z))).join('')}</select></label>
  <label>${tr('Agregar país','Add country')}<select id="cmpAdd" ${selected.length===3?'disabled':''}>${option('',selected.length===3?tr('Selección completa','Selection full'):tr('Elija un país','Choose a country'))}${pool.filter(x=>!cmp.ids.includes(x.id)).map(x=>option(x.id,name(x))).join('')}</select></label>
  <label class="matrixCheck"><input type="checkbox" id="cmpMatrices" ${cmp.matrices?'checked':''}> ${tr('Solo con prioridades normalizadas','Only with normalized priorities')}</label>
  <button data-resetcmp class="reset">${tr('Reiniciar','Reset')}</button></div>
- <div class="selectedRow"><strong>${selected.length} / 3</strong>${selected.map(x=>`<button data-remove="${x.id}" aria-label="${esc(tr('Quitar ','Remove ')+name(x))}">${esc(name(x))} ×</button>`).join('')}<span id="compareStatus" role="status">${selected.length===1?tr('Agregue otro país para comparar.','Add another country to compare.'):tr('Los filtros solo cambian la lista de países para agregar.','Filters apply only to countries available to add.')}</span></div>
- ${selected.length?`<div class="modebar cmpTabs">${Object.keys(countryTabs).map(k=>`<button data-ctab="${k}" aria-pressed="${cmp.tab===k}">${tr(...countryTabs[k])}</button>`).join('')}</div><div id="compSettings"></div><div id="countryGrid" style="--count:${selected.length}"></div><div id="compNote" class="note"></div>`:
- `<h3>${tr('Países disponibles','Available countries')} · ${pool.length}</h3><p class="note">${tr('Elija un país para empezar. El símbolo ◆ identifica las agendas con prioridades que se pueden comparar por tema.','Choose a country to get started. The ◆ symbol identifies agendas with priorities available for topic comparison.')}</p>
- <div class="countryPool">${pool.map(x=>`<button data-add="${x.id}">${esc(name(x))} ${selectedAgenda(x.id)?'<b>◆</b>':''}</button>`).join('')||tr('Pruebe otra subregión o quite el filtro de prioridades.','Try another subregion or clear the priorities filter.')}</div>`}`;
+ <div class="selectedRow">${selected.map(x=>`<button data-remove="${x.id}" aria-label="${esc(tr('Quitar ','Remove ')+name(x))}">${esc(name(x))} ×</button>`).join('')}<span id="compareStatus" role="status">${status}</span></div>
+ <div class="mapTop"><h3>${tr('Países disponibles','Available countries')} · ${pool.length}</h3>${selected.length?`<button class="reset" data-results>${tr('Ver comparación','View comparison')} ↓</button>`:''}</div>
+ <div class="countryPool">${pool.map(x=>`<button data-add="${x.id}" aria-pressed="${selectedIds.has(x.id)}" ${full&&!selectedIds.has(x.id)?'disabled':''}>${esc(name(x))} ${selectedIds.has(x.id)?'✓':selectedAgenda(x.id)?'<b>◆</b>':''}</button>`).join('')||tr('Pruebe otra subregión o quite el filtro de prioridades.','Try another subregion or clear the priorities filter.')}</div>
+ <small>◆ ${tr('Agenda con prioridades normalizadas para comparar por tema.','Agenda with normalized priorities for topic comparisons.')}</small>
+ </div></div>
+ ${selected.length?`<div class="modebar cmpTabs">${Object.keys(countryTabs).map(k=>`<button data-ctab="${k}" aria-pressed="${cmp.tab===k}">${tr(...countryTabs[k])}</button>`).join('')}</div><div id="compSettings"></div><div id="countryGrid" style="--count:${selected.length}"></div><div id="compNote" class="note"></div>`:''}`;
+ function toggle(id){
+  if(selectedIds.has(id)){cmp.ids=cmp.ids.filter(code=>code!==id);renderComparator()}
+  else if(!full&&eligible.has(id)){cmp.ids.push(id);renderComparator()}
+ }
+ placeMap($('#compareMap'),tr('Mapa para comparar países','Country comparison map'),x=>{
+  if(!country(x))return null;
+  const k=category(x);
+  const limit=full&&!selectedIds.has(x.id);
+  return {color:palette[k],text:limit&&k!=='out'?tr('Selección completa','Selection full'):labels[k],picked:selectedIds.has(x.id),disabled:k==='out'||limit}
+ },toggle);
  $('#cmpZone').value=cmp.zone;
  $('#cmpZone').onchange=e=>{cmp.zone=e.target.value;renderComparator();$('#cmpZone').focus({preventScroll:true})};
  $('#cmpMatrices').onchange=e=>{cmp.matrices=e.target.checked;renderComparator();$('#cmpMatrices').focus({preventScroll:true})};
@@ -1110,7 +1242,11 @@ function renderComparator(){
  el.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
-  if(d.add){add(d.add);return}
+  if(d.results!==undefined){$('.cmpTabs').scrollIntoView({block:'start'});$('.cmpTabs [aria-pressed="true"]').focus({preventScroll:true});return}
+  if(d.add){
+   const scroll=$('.countryPool').scrollTop;toggle(d.add);$('.countryPool').scrollTop=scroll;
+   el.querySelector('[data-add="'+d.add+'"]')?.focus({preventScroll:true});return
+  }
   if(d.remove){cmp.ids=cmp.ids.filter(id=>id!==d.remove);renderComparator();$('#cmpAdd').focus({preventScroll:true});return}
   if(d.resetcmp!==undefined){Object.assign(cmp,{ids:[],tab:'docs',zone:'',query:'',year:'',matrices:false});renderComparator();return}
   if(d.ctab){cmp.tab=d.ctab;renderComparator();el.querySelector('[data-ctab="'+cmp.tab+'"]').focus({preventScroll:true});return}
@@ -1451,9 +1587,67 @@ function entry(x,s){
 const countryOptions=(id,allText)=>option('',allText||tr('Todos los países','All countries'))+members.map(x=>option(x.id,name(x))).join('');
 const selectedBtn=(code,id)=>code===id?' aria-pressed="true"':' aria-pressed="false"';
 let pristineMap;
-function mapSVG(s,arr,colors){
+function copyMap(){
  if(!pristineMap)pristineMap=baseMap();
- const svg=pristineMap.cloneNode(true);svg.removeAttribute('id');svg.setAttribute('aria-label',titleOf(s.key));
+ return pristineMap.cloneNode(true)
+}
+// Un mismo mapa para la selección simple en la biblioteca y la múltiple al comparar.
+function placeMap(host,title,describe,choose){
+ const svg=copyMap(),tip=host.querySelector('.mapfloat');
+ svg.setAttribute('aria-label',title);
+ svg.setAttribute('viewBox','45 12 437 446');
+ const places=[...svg.querySelectorAll('g[data-code]')];
+ const enabled=[];
+ for(const g of places){
+  const x=lookup[g.dataset.code],info=describe(x);
+  g.setAttribute('fill',info?.color||'#dfe7eb');
+  g.setAttribute('tabindex','-1');
+  if(!info){
+   g.removeAttribute('data-code');g.removeAttribute('role');g.removeAttribute('tabindex');continue
+  }
+  const label=name(x)+' · '+info.text;
+  g.setAttribute('aria-label',label);
+  g.setAttribute('aria-pressed',info.picked?'true':'false');
+  if(info.disabled)g.setAttribute('aria-disabled','true');
+  else enabled.push(g);
+ }
+ enabled.sort((a,b)=>byName(lookup[a.dataset.code],lookup[b.dataset.code]));
+ const first=enabled.find(g=>g.getAttribute('aria-pressed')==='true')||enabled[0];
+ if(first)first.setAttribute('tabindex','0');
+ const reveal=e=>{
+  const g=e.target.closest('g[data-code]');if(!g)return;
+  tip.textContent=g.getAttribute('aria-label');tip.hidden=false
+ };
+ svg.onpointerover=svg.onfocusin=reveal;
+ svg.onpointerout=svg.onfocusout=()=>tip.hidden=true;
+ const activate=(g,keyboard)=>{
+  if(!g||g.getAttribute('aria-disabled')==='true')return;
+  const code=g.dataset.code;
+  tip.hidden=true;choose(code);
+  if(keyboard){
+   const target=document.getElementById(host.id);
+   const next=target.querySelector('[data-code="'+code+'"]:not([aria-disabled])')||target.querySelector('[tabindex="0"]');
+   if(next){
+    target.querySelector('[tabindex="0"]')?.setAttribute('tabindex','-1');
+    next.setAttribute('tabindex','0');next.focus({preventScroll:true})
+   }
+  }
+ };
+ svg.onclick=e=>activate(e.target.closest('g[data-code]'),false);
+ svg.onkeydown=e=>{
+  const g=e.target.closest('g[data-code]');if(!g)return;
+  if(['Enter',' '].includes(e.key)){e.preventDefault();activate(g,true);return}
+  const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+  if(!step||!enabled.length)return;
+  e.preventDefault();
+  const next=enabled[(enabled.indexOf(g)+step+enabled.length)%enabled.length];
+  svg.querySelector('[tabindex="0"]')?.setAttribute('tabindex','-1');
+  next.setAttribute('tabindex','0');next.focus({preventScroll:true})
+ };
+ tip.hidden=true;host.querySelector('.mapCanvas').replaceChildren(svg)
+}
+function mapSVG(s,arr,colors){
+ const svg=copyMap();svg.removeAttribute('id');svg.setAttribute('aria-label',titleOf(s.key));
  for(let g of svg.querySelectorAll('g')){
   const code=g.dataset.code,r=arr.find(v=>v.x.id===code);
   if(!r){g.removeAttribute('data-code');g.removeAttribute('tabindex');g.removeAttribute('role');g.setAttribute('fill','#dee6ea');g.removeAttribute('aria-label');continue}
@@ -1471,22 +1665,26 @@ function drawBoard(s){
  const periodPick=!db&&!isPolicy&&k!=='items';
  const desc=isPolicy?tr('Clasificación publicada en 2025. Este antecedente no acredita vigencia actual ni constituye la medición regional M05.','Classification published in 2025. It does not establish current validity or provide a regional M05 value.'):db?tr('Registros acumulados por país de publicación al 14 de diciembre de 2026. El portal muestra una lista parcial de países.','Cumulative records by country of publication as of 14 December 2026. The portal shows a partial list of countries.'):k==='items'?tr('La cantidad de prioridades describe la matriz seleccionada. No mide el grado de alineación.','Priority counts describe the selected matrix. They do not measure alignment.'):k.startsWith('K')?tr('Última observación dentro del período. Todas las disciplinas.','Latest observation in the period. All disciplines.'):tr('Solo se incluyen años con datos. El asterisco identifica un año parcial. Las señales de alineación requieren validación.','Only observed years included. An asterisk marks a partial year. Alignment signals require review.');
  const yearOpts=years(2015,2026).map(y=>option(y,y)).join('');
- el.innerHTML=`${mapChoices(s)}<div class="choose"><label>${tr('País','Country')}<select class="territory">${countryOptions(s.code)}</select></label>
+ el.innerHTML=`<div class="choose"><label>${tr('País','Country')}<select class="territory">${countryOptions(s.code)}</select></label>
 
  ${periodPick?`<label>${tr('Desde','From')}<select class="a">${yearOpts}</select></label><label>${tr('Hasta','To')}<select class="b">${yearOpts}</select></label>`:''}
- <button class="reset backlist">${tr('Ver todos','Show all')}</button></div>
- <div class="duo"><div class="maparea">${mapSVG(s,arr,color)}<span class="mapfloat" hidden></span>
+ <button class="reset backlist">${tr('Ver todos','Show all')}</button>
+ <button class="reset openCatalog">${tr('Ver catálogo de ','View catalog of ')}${codeOrder.length} ${tr('indicadores','indicators')} ↓</button></div>
+ <div class="duo"><div class="maparea"><div class="mapTop"><h3>${esc(titleOf(k))}</h3><button class="reset changeSeries">${tr('Cambiar serie','Change series')} ↓</button></div>
+ ${mapSVG(s,arr,color)}<span class="mapfloat" hidden></span>
  <div class="keys">${isPolicy?[...new Set(obs)].map(v=>`<span>${dot(v)}</span>`).join(''):`${obs.length?`<span><i class="dot" style="background:${color(0)}"></i>≤ ${num(low,2)}</span><span><i class="dot" style="background:${color(max/2)}"></i>> ${num(low,2)} – ${num(high,2)}</span><span><i class="dot" style="background:${color(max)}"></i>&gt; ${num(high,2)}</span>`:''}<span><i class="dot" style="background:#cdd9de"></i>${tr('Sin dato','No data')}</span>`}</div></div>
- <div class="boarddata"><h3>${esc(titleOf(k))}</h3><p class="note">${esc(desc)}</p>
+ <div class="boarddata"><h3>${s.code?esc(name(lookup[s.code])):tr('Resultados por país','Results by country')}</h3><p class="note">${esc(desc)}</p>
  <div class="table mini"><table><thead><tr><th>${tr('País','Country')}</th><th>${tr('Valor','Value')}</th><th>${tr('Período','Period')}</th></tr></thead><tbody>
  ${rows.map(({x,n,period})=>`<tr><td><button data-place="${x.id}">${esc(name(x))}</button></td><td><b>${numberFor(k,n)}</b></td><td>${esc(period)}</td></tr>`).join('')}</tbody></table></div>
  ${s.code?`<p class="note">${tr('Selección','Selection')} · <strong>${esc(name(lookup[s.code]))}</strong></p><button class="action goTo">${tr('Ver indicadores del país','View country indicators')} ↓</button>`:''}
  <div class="inline"><span class="note">${obs.length} ${tr('de 35 países con datos','of 35 countries with data')}</span><button class="reset exportRows">↓ CSV</button></div>
- </div></div>`;
+ </div></div>${mapChoices(s)}`;
  const get=sel=>el.querySelector(sel);get('.territory').value=s.code;
+ get('.openCatalog').onclick=()=>{$('#catalog').scrollIntoView();$('#catalog').focus({preventScroll:true})};
+ get('.changeSeries').onclick=()=>{get('.mapSelectors').scrollIntoView();get('[data-series][aria-pressed="true"]').focus({preventScroll:true})};
  const choose=code=>{recentSelection=code;boardI.code=code;drawBoard(s);evidence();catalog();graph()};
  get('.territory').onchange=e=>choose(e.target.value);
- el.querySelectorAll('[data-series]').forEach(q=>q.onclick=()=>{s.key=q.dataset.series;drawBoard(s);evidence();catalog()});
+ el.querySelectorAll('[data-series]').forEach(q=>q.onclick=()=>{s.key=q.dataset.series;drawBoard(s);evidence();catalog();el.scrollIntoView({block:'start'})});
  get('.backlist').onclick=()=>choose('');
  if(periodPick){
   get('.a').value=s.a;get('.b').value=s.b;
